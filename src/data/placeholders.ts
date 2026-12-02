@@ -21,3 +21,12 @@ export const sampleQuotes: { quote: string; name: string; team: string }[] = [
     team: "Veterans side, Wales",
   },
 ];
+
+// Stat strip on the home page. Set each value to Rassie's real figure (null shows "XX").
+// Numbers count up from zero when the strip scrolls into view.
+export const stats: { value: number | null; suffix: string; label: string }[] = [
+  { value: null, suffix: "+", label: "Touring teams hosted" },
+  { value: null, suffix: "+", label: "Fixtures arranged" },
+  { value: null, suffix: "+", label: "Players hosted" },
+  { value: null, suffix: " years", label: "Running rugby tours" },
+];

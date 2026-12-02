@@ -8,7 +8,8 @@ import { audiences } from "@/data/audiences";
 import { countries } from "@/data/countries";
 import { itineraries } from "@/data/itineraries";
 import { guides } from "@/data/guides";
-import { sampleQuotes } from "@/data/placeholders";
+import { sampleQuotes, stats } from "@/data/placeholders";
+import StatStrip from "@/components/StatStrip";
 import { clubs } from "@/data/clubs";
 import { ClubBadge, FixtureList } from "@/components/Clubs";
 
@@ -78,21 +79,7 @@ export default function Home() {
       </section>
 
       {/* Key facts strip */}
-      <section className="border-b border-black/5 bg-brand-ivory">
-        <div className="mx-auto grid max-w-6xl grid-cols-2 gap-6 px-4 py-8 text-center md:grid-cols-4">
-          {[
-            ["2 to 4 weeks", "Typical tour length"],
-            ["3 to 5 matches", "Matched to your level"],
-            ["Door to door", "Transport the whole tour"],
-            ["$ £ €", "Prices per person"],
-          ].map(([big, small]) => (
-            <div key={big}>
-              <div className="font-display text-2xl font-bold uppercase text-brand-dark sm:text-3xl">{big}</div>
-              <div className="mt-1 text-xs font-medium uppercase tracking-[0.14em] text-neutral-500">{small}</div>
-            </div>
-          ))}
-        </div>
-      </section>
+      <StatStrip stats={stats} />
 
       {/* What we arrange */}
       <section className="mx-auto max-w-6xl px-4 py-20 sm:py-24">
