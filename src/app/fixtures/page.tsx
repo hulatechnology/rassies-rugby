@@ -1,0 +1,97 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import { ButtonLink, CtaBand, PageHero, SectionTitle } from "@/components/ui";
+import { fixturePartners } from "@/data/placeholders";
+
+export const metadata: Metadata = {
+  title: "Rugby Tour Fixtures in Cape Town",
+  description:
+    "How we arrange rugby fixtures for touring teams in Cape Town: opposition matched to your level, grounds, referees and the after-match function.",
+  alternates: { canonical: "/fixtures" },
+};
+
+const POINTS = [
+  {
+    title: "Matched to your level",
+    body: "We ask for your age grades, league and recent results before we approach anyone, so every match is close and competitive.",
+  },
+  {
+    title: "The right number of games",
+    body: "Usually three matches in two weeks, four in three weeks and five in four weeks. Bringing two sides? We arrange double-headers.",
+  },
+  {
+    title: "Everything on the day",
+    body: "Ground, changing rooms and a qualified referee confirmed before match day, and our transport there and back.",
+  },
+  {
+    title: "The after-match function",
+    body: "Most fixtures end with the home side hosting your squad afterwards. For many players it is the best part of the tour.",
+  },
+];
+
+export default function FixturesPage() {
+  return (
+    <div>
+      <PageHero
+        eyebrow="Fixtures"
+        title="Matches against Western Cape schools and clubs"
+        intro="The rugby is why you are touring. We put more care into arranging your fixtures than anything else."
+        image="/images/rugby/club-match-2.jpg"
+      />
+
+      <section className="mx-auto max-w-6xl px-4 py-16 sm:py-20">
+        <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
+          <div className="grid gap-8 sm:grid-cols-2">
+            {POINTS.map((p) => (
+              <div key={p.title}>
+                <h2 className="text-2xl font-bold text-brand-dark">{p.title}</h2>
+                <p className="mt-2 text-sm leading-relaxed text-neutral-600">{p.body}</p>
+              </div>
+            ))}
+          </div>
+          <div className="relative aspect-[4/3] overflow-hidden rounded-lg">
+            <Image src="/images/rugby/stadium-mountains.jpg" alt="A rugby ground with mountains behind it" fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-brand-ivory py-16 sm:py-20">
+        <div className="mx-auto max-w-6xl px-4">
+          <SectionTitle
+            eyebrow="Our fixture partners"
+            title="Schools and clubs we play"
+            intro="We arrange matches with schools, clubs and universities across Cape Town and the Western Cape."
+          />
+          <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+            {fixturePartners.map((p, i) => (
+              <div key={i} className="flex items-center gap-4 rounded-lg bg-white p-4 ring-1 ring-black/5">
+                <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-md border-2 border-dashed border-black/10 text-[10px] font-semibold uppercase text-neutral-400">
+                  Logo
+                </div>
+                <div>
+                  <div className="font-semibold text-brand-dark">{p.name}</div>
+                  <div className="text-xs text-neutral-500">{p.type}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-3xl px-4 py-16 text-center sm:py-20">
+        <h2 className="text-3xl font-bold text-brand-dark">When fixtures change</h2>
+        <p className="mt-3 leading-relaxed text-neutral-600">
+          Weather, injuries and local cup draws can move a fixture. When that happens we find a replacement and tell
+          your tour manager straight away.
+        </p>
+        <div className="mt-6">
+          <ButtonLink href="/guides/rugby-fixtures-in-cape-town" variant="outline">
+            Read our fixtures guide
+          </ButtonLink>
+        </div>
+      </section>
+
+      <CtaBand title="Tell us your level" body="Send your age grades, league and recent results and we will start looking for opposition." />
+    </div>
+  );
+}
