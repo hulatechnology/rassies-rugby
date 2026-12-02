@@ -8,7 +8,9 @@ import { audiences } from "@/data/audiences";
 import { countries } from "@/data/countries";
 import { itineraries } from "@/data/itineraries";
 import { guides } from "@/data/guides";
-import { fixturePartners, sampleQuotes } from "@/data/placeholders";
+import { sampleQuotes } from "@/data/placeholders";
+import { clubs } from "@/data/clubs";
+import { ClubBadge, FixtureList } from "@/components/Clubs";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -48,15 +50,15 @@ export default function Home() {
       {/* Hero */}
       <section className="relative isolate overflow-hidden bg-brand-dark text-white">
         <Image
-          src="/images/hero-banner.jpg"
-          alt="Camps Bay and the Twelve Apostles mountains, Cape Town"
+          src="/images/rugby/posts-sunset.jpg"
+          alt="Rugby posts on a pitch at sunset"
           fill
           priority
           quality={95}
           sizes="100vw"
-          className="-z-10 object-cover"
+          className="-z-10 object-cover object-[center_30%]"
         />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-brand-dark/90 via-brand-dark/60 to-brand-dark/10" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-brand-dark/85 via-brand-dark/35 to-transparent" />
         <div className="mx-auto max-w-6xl px-4 py-24 sm:py-36">
           <p className="text-xs font-bold uppercase tracking-[0.24em] text-brand-accent-light">
             Cape Town · South Africa
@@ -185,18 +187,32 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Fixture partners (placeholders) */}
-      <section className="mx-auto max-w-6xl px-4 py-16">
-        <p className="text-center text-xs font-bold uppercase tracking-[0.22em] text-neutral-400">
-          Some of the schools and clubs we arrange fixtures with
-        </p>
-        <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-8">
-          {fixturePartners.map((p, i) => (
-            <div key={i} className="flex aspect-square flex-col items-center justify-center rounded-lg border-2 border-dashed border-black/10 p-3 text-center">
-              <span className="text-[10px] font-semibold uppercase tracking-wide text-neutral-400">Logo</span>
-              <span className="mt-1 text-xs font-semibold text-neutral-500">{p.name}</span>
+      {/* 2027 touring calendar */}
+      <section className="mx-auto max-w-6xl px-4 py-20 sm:py-24">
+        <div className="grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:items-start">
+          <div>
+            <SectionTitle
+              eyebrow="Touring calendar 2027"
+              title="Argentine sides touring with us"
+              intro="Five Argentine clubs taking on Cape Town and Pretoria sides: seven fixtures between January and March."
+            />
+            <div className="mt-8 grid grid-cols-3 gap-3 sm:grid-cols-5 lg:grid-cols-3">
+              {clubs.map((c) => (
+                <div key={c.slug} className="flex flex-col items-center gap-2 rounded-lg bg-brand-ivory p-3 text-center">
+                  <ClubBadge club={c} size={56} />
+                  <span className="text-[11px] font-semibold leading-tight text-brand-dark">{c.short}</span>
+                </div>
+              ))}
             </div>
-          ))}
+          </div>
+          <div>
+            <FixtureList limit={5} />
+            <div className="mt-6">
+              <ButtonLink href="/fixtures" variant="outline">
+                Full 2027 calendar
+              </ButtonLink>
+            </div>
+          </div>
         </div>
       </section>
 

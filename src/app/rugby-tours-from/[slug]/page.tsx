@@ -5,6 +5,8 @@ import { Breadcrumbs, ButtonLink, CtaBand, PageHero } from "@/components/ui";
 import { countries, getCountry } from "@/data/countries";
 import { audiences } from "@/data/audiences";
 import { itineraries } from "@/data/itineraries";
+import { touringClubs } from "@/data/clubs";
+import { ClubTile } from "@/components/Clubs";
 
 export function generateStaticParams() {
   return countries.map((c) => ({ slug: c.slug }));
@@ -47,6 +49,20 @@ export default async function CountryPage({ params }: { params: Promise<{ slug: 
             </div>
           ))}
         </div>
+
+        {c.slug === "argentina" && (
+          <div className="mt-14">
+            <h2 className="text-3xl font-bold text-brand-dark">Argentine clubs touring with us in 2027</h2>
+            <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+              {touringClubs.map((club) => (
+                <ClubTile key={club.slug} club={club} />
+              ))}
+            </div>
+            <Link href="/fixtures" className="mt-4 inline-block text-sm font-semibold text-brand-accent hover:underline">
+              See the 2027 fixtures →
+            </Link>
+          </div>
+        )}
 
         <div className="mt-14 grid gap-10 lg:grid-cols-2">
           <div>

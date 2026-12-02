@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     siteName: SITE_NAME,
     type: "website",
     locale: "en_GB",
-    images: ["/images/hero-banner.jpg"],
+    images: ["/images/rugby/posts-sunset.jpg"],
   },
 };
 
