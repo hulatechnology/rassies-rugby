@@ -27,6 +27,13 @@ export default function WhoWeHostPage() {
             </div>
           </Link>
         ))}
+        <Link href="/plan-your-tour" className="group flex flex-col justify-center rounded-lg bg-brand-dark p-8 text-white transition hover:bg-brand-accent">
+          <h2 className="text-3xl font-bold">Not sure which fits?</h2>
+          <p className="mt-3 text-neutral-300 group-hover:text-white">
+            Mixed squads, two teams, or something different? Tell us who is travelling and we will plan around you.
+          </p>
+          <span className="mt-6 text-xs font-bold uppercase tracking-[0.14em] text-brand-accent-light group-hover:text-white">Ask us →</span>
+        </Link>
       </section>
       <CtaBand />
     </div>

@@ -31,7 +31,7 @@ export default function SightseeingPage() {
           </div>
           <CurrencySwitcher />
         </div>
-        <ToursGrid tours={tours} />
+        <ToursGrid tours={tours} feature />
       </section>
       <CtaBand />
     </div>

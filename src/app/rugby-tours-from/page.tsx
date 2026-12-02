@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { CtaBand, PageHero } from "@/components/ui";
-import { countries } from "@/data/countries";
+import { countries, flagFor } from "@/data/countries";
 
 export const metadata: Metadata = {
   title: "Rugby Tours to South Africa by Country",
@@ -14,11 +15,13 @@ export default function CountriesPage() {
   return (
     <div>
       <PageHero eyebrow="Touring from" title="Rugby tours to South Africa, wherever you are" image="/images/hero-banner.jpg" />
-      <section className="mx-auto grid max-w-6xl gap-4 px-4 py-16 sm:grid-cols-2 lg:grid-cols-3">
+      {/* 10 countries: 5 across on desktop, 2 across on phones, so no country sits alone */}
+      <section className="mx-auto grid max-w-6xl grid-cols-2 gap-4 px-4 py-16 md:grid-cols-3 lg:grid-cols-5">
         {countries.map((c) => (
-          <Link key={c.slug} href={`/rugby-tours-from/${c.slug}`} className="rounded-lg p-6 ring-1 ring-black/10 transition hover:ring-brand-accent">
-            <h2 className="text-2xl font-bold text-brand-dark">{c.slug === "south-africa" ? "Elsewhere in South Africa" : `From ${c.name}`}</h2>
-            <p className="mt-2 text-sm text-neutral-600">{c.timeDifference}</p>
+          <Link key={c.slug} href={`/rugby-tours-from/${c.slug}`} className="group flex flex-col rounded-lg p-5 ring-1 ring-black/10 transition hover:shadow-lg hover:ring-brand-accent">
+            <Image src={flagFor(c.slug)} alt={`${c.name} flag`} width={60} height={40} className="h-10 w-[60px] rounded-sm object-cover shadow ring-1 ring-black/10" />
+            <h2 className="mt-4 text-2xl font-bold leading-tight text-brand-dark group-hover:text-brand-accent">{c.slug === "south-africa" ? "Elsewhere in South Africa" : `From ${c.name}`}</h2>
+            <p className="mt-2 line-clamp-3 text-sm text-neutral-600">{c.timeDifference}</p>
           </Link>
         ))}
       </section>

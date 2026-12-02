@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Breadcrumbs, ButtonLink, CtaBand, PageHero } from "@/components/ui";
+import { Breadcrumbs, ButtonLink, CtaBand, PageHero, SampleTag } from "@/components/ui";
+import { IconTile, iconFor } from "@/components/Icons";
+import { audienceOnlyQuotes, sampleQuotes } from "@/data/placeholders";
 import TourCard from "@/components/TourCard";
 import { audiences, getAudience } from "@/data/audiences";
 import { itineraries } from "@/data/itineraries";
@@ -22,6 +24,7 @@ export default async function AudiencePage({ params }: { params: Promise<{ slug:
   const a = getAudience((await params).slug);
   if (!a) notFound();
   const suggested = a.suggestedTours.map(getTourBySlug).filter((t): t is Tour => Boolean(t));
+  const quote = [...sampleQuotes, ...audienceOnlyQuotes].find((q) => q.audience === a.slug);
 
   return (
     <div>
@@ -36,14 +39,21 @@ export default async function AudiencePage({ params }: { params: Promise<{ slug:
         <div className="mt-8 grid gap-12 lg:grid-cols-[1fr_360px]">
           <div>
             <h2 className="text-3xl font-bold text-brand-dark">What we arrange</h2>
-            <ul className="mt-5 space-y-3">
+            <div className="mt-6 grid gap-4 sm:grid-cols-2">
               {a.whatWeSort.map((item) => (
-                <li key={item} className="flex gap-3 text-neutral-700">
-                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-accent" />
-                  {item}
-                </li>
+                <IconTile key={item} icon={iconFor(item)} title={item} />
               ))}
-            </ul>
+            </div>
+            {quote && (
+              <figure className="mt-10 rounded-lg border-l-4 border-brand-accent bg-brand-ivory p-7">
+                <SampleTag />
+                <blockquote className="mt-3 text-xl leading-relaxed text-brand-dark">&ldquo;{quote.quote}&rdquo;</blockquote>
+                <figcaption className="mt-4 text-sm">
+                  <span className="font-semibold">{quote.name}</span>
+                  <span className="text-neutral-500">, {quote.team}</span>
+                </figcaption>
+              </figure>
+            )}
           </div>
           <aside className="space-y-5">
             <div className="rounded-lg bg-brand-ivory p-6">

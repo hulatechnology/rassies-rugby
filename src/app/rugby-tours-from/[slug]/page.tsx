@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Breadcrumbs, ButtonLink, CtaBand, PageHero } from "@/components/ui";
-import { countries, getCountry } from "@/data/countries";
+import { countries, flagFor, getCountry } from "@/data/countries";
 import { audiences } from "@/data/audiences";
 import { itineraries } from "@/data/itineraries";
 import { touringClubs } from "@/data/clubs";
@@ -32,8 +33,9 @@ export default async function CountryPage({ params }: { params: Promise<{ slug: 
 
   return (
     <div>
-      <PageHero eyebrow={local ? "Touring Cape Town" : `Touring from ${c.name}`} title={c.seoTitle} intro={c.intro} image="/images/hero-banner.jpg">
-        <div className="mt-8">
+      <PageHero eyebrow={local ? "Touring Cape Town" : `Touring from ${c.name}`} title={c.seoTitle} intro={c.intro} image={c.image ?? "/images/hero-banner.jpg"}>
+        <div className="mt-8 flex items-center gap-5">
+          <Image src={flagFor(c.slug)} alt={`${c.name} flag`} width={60} height={40} className="h-10 w-[60px] rounded-sm object-cover shadow-lg ring-1 ring-white/30" />
           <ButtonLink href="/plan-your-tour">Plan your tour</ButtonLink>
         </div>
       </PageHero>

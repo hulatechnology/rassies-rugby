@@ -84,16 +84,20 @@ export default function FixturesPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-3xl px-4 py-16 text-center sm:py-20">
-        <h2 className="text-3xl font-bold text-brand-dark">When fixtures change</h2>
-        <p className="mt-3 leading-relaxed text-neutral-600">
-          Weather, injuries and local cup draws can move a fixture. When that happens we find a replacement and tell
-          your tour manager straight away.
-        </p>
-        <div className="mt-6">
-          <ButtonLink href="/guides/rugby-fixtures-in-cape-town" variant="outline">
-            Read our fixtures guide
-          </ButtonLink>
+      <section className="mx-auto max-w-6xl px-4 pb-16 sm:pb-20">
+        <div className="flex flex-col gap-6 rounded-lg border-l-4 border-brand-accent bg-brand-ivory p-7 sm:p-9 md:flex-row md:items-center md:justify-between">
+          <div className="max-w-2xl">
+            <h2 className="text-3xl font-bold text-brand-dark">When fixtures change</h2>
+            <p className="mt-3 leading-relaxed text-neutral-600">
+              Weather, injuries and local cup draws can move a fixture. When that happens we find a replacement and tell
+              your tour manager straight away.
+            </p>
+          </div>
+          <div className="shrink-0">
+            <ButtonLink href="/guides/rugby-fixtures-in-cape-town" variant="outline">
+              Read our fixtures guide
+            </ButtonLink>
+          </div>
         </div>
       </section>
 

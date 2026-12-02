@@ -5,7 +5,9 @@ import TourCard from "@/components/TourCard";
 import { categories } from "@/data/tours";
 import type { Tour } from "@/data/types";
 
-export default function ToursGrid({ tours, filters = true }: { tours: Tour[]; filters?: boolean }) {
+// feature: on the full list, the first tour gets a large card and the grid runs 4 across,
+// so 13 tours fill the rows evenly (1 large card = 4 spaces, plus 12 = 16)
+export default function ToursGrid({ tours, filters = true, feature = false }: { tours: Tour[]; filters?: boolean; feature?: boolean }) {
   const [active, setActive] = useState<string>("All");
   const filtered = active === "All" ? tours : tours.filter((t) => t.category === active);
 
@@ -27,11 +29,19 @@ export default function ToursGrid({ tours, filters = true }: { tours: Tour[]; fi
           ))}
         </div>
       )}
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {filtered.map((tour) => (
-          <TourCard key={tour.slug} tour={tour} />
-        ))}
-      </div>
+      {feature && active === "All" ? (
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {filtered.map((tour, i) => (
+            <TourCard key={tour.slug} tour={tour} featured={i === 0} compact={i !== 0} />
+          ))}
+        </div>
+      ) : (
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {filtered.map((tour) => (
+            <TourCard key={tour.slug} tour={tour} />
+          ))}
+        </div>
+      )}
     </div>
   );
 }

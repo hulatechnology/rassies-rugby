@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { CtaBand, PageHero } from "@/components/ui";
 
 export const metadata: Metadata = {
@@ -73,20 +74,24 @@ export default function HowItWorksPage() {
         image="/images/rugby/night-pitch.jpg"
       />
 
-      <section className="mx-auto max-w-3xl px-4 py-16 sm:py-20">
-        <ol>
+      {/* Timeline: runs down the page on phones, across in rows of four on desktop */}
+      <section className="mx-auto max-w-6xl px-4 py-16 sm:py-20">
+        <ol className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
           {STEPS.map((s, i) => (
-            <li key={s.title} className="relative flex gap-5 pb-10 last:pb-0">
-              {i < STEPS.length - 1 && <span aria-hidden className="absolute left-5 top-12 h-[calc(100%-3rem)] w-0.5 bg-brand-accent/25" />}
-              <span className="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-accent font-display text-lg font-bold text-white">
-                {i + 1}
-              </span>
-              <div>
-                <h2 className="text-2xl font-bold text-brand-dark">{s.title}</h2>
-                <p className="mt-1.5 leading-relaxed text-neutral-600">{s.body}</p>
+            <li key={s.title} className="relative">
+              <div className="flex items-center gap-3">
+                <span className="relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand-accent font-display text-xl font-bold text-white">
+                  {i + 1}
+                </span>
+                {i < STEPS.length - 1 && <span aria-hidden className="hidden h-0.5 flex-1 bg-brand-accent/25 sm:block" />}
               </div>
+              <h2 className="mt-4 text-2xl font-bold text-brand-dark">{s.title}</h2>
+              <p className="mt-1.5 text-[15px] leading-relaxed text-neutral-600">{s.body}</p>
             </li>
           ))}
+          <li aria-hidden className="relative hidden min-h-56 overflow-hidden rounded-lg sm:block">
+            <Image src="/images/rugby/team-coach.jpg" alt="" fill sizes="(max-width: 1024px) 50vw, 25vw" className="object-cover" />
+          </li>
         </ol>
       </section>
 

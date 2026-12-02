@@ -18,14 +18,16 @@ export function PageHero({
 }) {
   return (
     <section className="relative isolate overflow-hidden bg-brand-dark text-white">
-      <Image src={image} alt="" fill priority sizes="100vw" className="-z-10 object-cover opacity-45" />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-brand-dark via-brand-dark/60 to-brand-dark/20" />
-      <div className="mx-auto max-w-6xl px-4 pb-14 pt-20 sm:pb-20 sm:pt-28">
+      <Image src={image} alt="" fill priority sizes="100vw" className="-z-10 object-cover" />
+      {/* Lighter wash: dark behind the text on the left, photo shows through on the right */}
+      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-brand-dark/85 via-brand-dark/45 to-brand-dark/5" />
+      <div className="absolute inset-x-0 bottom-0 -z-10 h-1/3 bg-gradient-to-t from-brand-dark/50 to-transparent" />
+      <div className="mx-auto max-w-6xl px-4 pb-20 pt-28 sm:pb-28 sm:pt-40">
         {eyebrow && (
           <p className="text-xs font-bold uppercase tracking-[0.22em] text-brand-accent-light">{eyebrow}</p>
         )}
-        <h1 className="mt-3 max-w-3xl text-4xl font-bold sm:text-6xl">{title}</h1>
-        {intro && <p className="mt-5 max-w-2xl text-lg leading-relaxed text-neutral-200">{intro}</p>}
+        <h1 className="mt-3 max-w-3xl text-4xl font-bold [text-shadow:0_2px_12px_rgb(0_0_0/0.35)] sm:text-6xl">{title}</h1>
+        {intro && <p className="mt-5 max-w-2xl text-lg leading-relaxed text-neutral-100 [text-shadow:0_1px_8px_rgb(0_0_0/0.35)]">{intro}</p>}
         {children}
       </div>
     </section>

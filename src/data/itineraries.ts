@@ -117,6 +117,16 @@ export const itineraries: Itinerary[] = [
   },
 ];
 
+// How many days of each kind a plan has. "5 to 6" counts as two days.
+export function dayCounts(it: Itinerary): Record<DayKind, number> {
+  const counts: Record<DayKind, number> = { travel: 0, match: 0, training: 0, tour: 0, rest: 0 };
+  for (const d of it.days) {
+    const [from, to] = d.day.split(" to ").map(Number);
+    counts[d.kind] += to ? to - from + 1 : 1;
+  }
+  return counts;
+}
+
 export function getItinerary(slug: string) {
   return itineraries.find((i) => i.slug === slug);
 }

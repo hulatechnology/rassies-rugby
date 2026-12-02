@@ -81,6 +81,20 @@ export default function Home() {
       {/* Key facts strip */}
       <StatStrip stats={stats} />
 
+      {/* Club logo row */}
+      <section className="border-b border-black/5">
+        <div className="mx-auto max-w-6xl px-4 py-8">
+          <p className="text-center text-xs font-bold uppercase tracking-[0.22em] text-neutral-500">Clubs on our 2027 touring calendar</p>
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-x-8 gap-y-5">
+            {clubs.map((c) => (
+              <div key={c.slug} title={c.name} className="opacity-80 grayscale transition hover:opacity-100 hover:grayscale-0">
+                <ClubBadge club={c} size={52} />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* What we arrange */}
       <section className="mx-auto max-w-6xl px-4 py-20 sm:py-24">
         <SectionTitle

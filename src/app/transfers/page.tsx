@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { CtaBand, PageHero } from "@/components/ui";
+import { Icon, type IconName } from "@/components/Icons";
 
 export const metadata: Metadata = {
   title: "Rugby Team Transport & Airport Transfers in Cape Town",
@@ -9,20 +9,24 @@ export const metadata: Metadata = {
   alternates: { canonical: "/transfers" },
 };
 
-const SERVICES = [
+const SERVICES: { icon: IconName; title: string; body: string }[] = [
   {
+    icon: "plane",
     title: "Airport pickup and drop-off",
     body: "We meet the squad at Cape Town International Airport, help with bags and kit, and take you to the hotel. On the way home, we get you to the airport in good time for your flight.",
   },
   {
+    icon: "ball",
     title: "Match days",
     body: "Hotel to the ground, ground to the after-match function, and back to the hotel. Timed so you arrive with plenty of time to warm up.",
   },
   {
+    icon: "dumbbell",
     title: "Training",
     body: "To and from training fields and gym sessions, as often as your programme needs.",
   },
   {
+    icon: "mountain",
     title: "Days out",
     body: "Every sightseeing day starts and ends at your hotel.",
   },
@@ -45,18 +49,16 @@ export default function TransfersPage() {
       />
 
       <section className="mx-auto max-w-6xl px-4 py-16 sm:py-20">
-        <div className="grid gap-12 lg:grid-cols-2">
-          <div className="space-y-8">
-            {SERVICES.map((s) => (
-              <div key={s.title}>
-                <h2 className="text-2xl font-bold text-brand-dark">{s.title}</h2>
-                <p className="mt-2 leading-relaxed text-neutral-600">{s.body}</p>
-              </div>
-            ))}
-          </div>
-          <div className="relative aspect-[4/3] overflow-hidden rounded-lg lg:aspect-auto">
-            <Image src="/images/rugby/team-coach.jpg" alt="Team coach with Table Mountain behind" fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
-          </div>
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {SERVICES.map((s) => (
+            <div key={s.title} className="rounded-lg bg-white p-7 ring-1 ring-black/10">
+              <span className="flex h-14 w-14 items-center justify-center rounded-full bg-brand-accent/10 text-brand-accent">
+                <Icon name={s.icon} className="h-7 w-7" />
+              </span>
+              <h2 className="mt-5 text-2xl font-bold text-brand-dark">{s.title}</h2>
+              <p className="mt-2 leading-relaxed text-neutral-600">{s.body}</p>
+            </div>
+          ))}
         </div>
       </section>
 

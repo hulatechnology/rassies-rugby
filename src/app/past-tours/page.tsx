@@ -9,15 +9,9 @@ export const metadata: Metadata = {
   alternates: { canonical: "/past-tours" },
 };
 
-// PLACEHOLDER photos until real tour photos arrive
-const PHOTOS = [
-  "/images/rugby/club-match.jpg",
-  "/images/rugby/ball-on-grass.jpg",
-  "/images/rugby/junior-player.jpg",
-  "/images/rugby/club-match-2.jpg",
-  "/images/tours/cape-point.jpg",
-  "/images/tours/aquila-safari-tour.jpg",
-];
+// The "On tour" photo gallery is hidden until Rassie's own tour photos arrive.
+// Stock photos here would look like his real tours. Add real photos here and show them in a grid.
+const PHOTOS: string[] = [];
 
 export default function PastToursPage() {
   return (
@@ -42,14 +36,18 @@ export default function PastToursPage() {
           ))}
         </div>
 
-        <h2 className="mt-16 text-3xl font-bold text-brand-dark">On tour</h2>
-        <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-3">
-          {PHOTOS.map((src) => (
-            <div key={src} className="relative aspect-[4/3] overflow-hidden rounded-lg">
-              <Image src={src} alt="" fill sizes="(max-width: 768px) 50vw, 33vw" className="object-cover" />
+        {PHOTOS.length > 0 && (
+          <>
+            <h2 className="mt-16 text-3xl font-bold text-brand-dark">On tour</h2>
+            <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-3">
+              {PHOTOS.map((src) => (
+                <div key={src} className="relative aspect-[4/3] overflow-hidden rounded-lg">
+                  <Image src={src} alt="" fill sizes="(max-width: 768px) 50vw, 33vw" className="object-cover" />
+                </div>
+              ))}
             </div>
-          ))}
-        </div>
+          </>
+        )}
       </section>
       <CtaBand />
     </div>

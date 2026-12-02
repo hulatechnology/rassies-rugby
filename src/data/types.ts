@@ -17,6 +17,7 @@ export interface Tour {
   name: string;
   category: TourCategory;
   image: string;
+  gallery?: string[]; // 2 or 3 extra photos shown under the main one on the tour page
   tagline: string;
   intro: string;
   bestFor: string; // when it fits in a rugby tour

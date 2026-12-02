@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { countries } from "@/data/countries";
 import { audiences } from "@/data/audiences";
 import { CURRENCIES } from "@/lib/currency";
@@ -9,6 +9,8 @@ import { useCurrency } from "@/components/CurrencyContext";
 const input =
   "mt-1.5 w-full rounded-md border border-black/15 bg-white px-3.5 py-2.5 text-[15px] outline-none transition focus:border-brand-accent focus:ring-2 focus:ring-brand-accent/20";
 const label = "block text-sm font-semibold text-brand-dark";
+
+const STEPS = ["About you", "Your squad", "Your tour"];
 
 export default function EnquiryForm({
   tours,
@@ -19,9 +21,35 @@ export default function EnquiryForm({
 }) {
   const { currency } = useCurrency();
   const [sent, setSent] = useState(false);
+  const [step, setStep] = useState(0);
+  const stepRefs = useRef<(HTMLDivElement | null)[]>([]);
+
+  // Checks the required fields in the current step and shows the browser's message on the first gap
+  function stepIsValid(i: number) {
+    const fields = stepRefs.current[i]?.querySelectorAll<HTMLInputElement | HTMLSelectElement>("input, select, textarea") ?? [];
+    for (const f of fields) {
+      if (!f.checkValidity()) {
+        f.reportValidity();
+        return false;
+      }
+    }
+    return true;
+  }
+
+  function go(to: number) {
+    if (to > step && !stepIsValid(step)) return;
+    setStep(to);
+    stepRefs.current[0]?.closest("form")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
 
   function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    // Pressing Enter in an early step moves on rather than sending
+    if (step < STEPS.length - 1) {
+      go(step + 1);
+      return;
+    }
+    if (!stepIsValid(step)) return;
     // NOT CONNECTED YET: there is no enquiry email address. Before going live, send this data
     // (new FormData(e.currentTarget)) to the business's email or inbox service.
     setSent(true);
@@ -40,7 +68,27 @@ export default function EnquiryForm({
   }
 
   return (
-    <form onSubmit={onSubmit} className="mt-8 space-y-8">
+    <form onSubmit={onSubmit} noValidate className="mt-8 scroll-mt-24">
+      {/* Progress bar */}
+      <ol className="mb-6 grid grid-cols-3 gap-2">
+        {STEPS.map((s, i) => (
+          <li key={s}>
+            <button
+              type="button"
+              onClick={() => (i < step ? go(i) : undefined)}
+              disabled={i > step}
+              className="w-full text-left disabled:cursor-default"
+            >
+              <span className={`block h-1.5 rounded-full transition ${i <= step ? "bg-brand-accent" : "bg-black/10"}`} />
+              <span className={`mt-2 block text-xs font-bold uppercase tracking-[0.14em] ${i === step ? "text-brand-dark" : "text-neutral-400"}`}>
+                {i + 1}. {s}
+              </span>
+            </button>
+          </li>
+        ))}
+      </ol>
+
+      <div ref={(el) => { stepRefs.current[0] = el; }} hidden={step !== 0}>
       <Fieldset title="About you">
         <div className="grid gap-5 sm:grid-cols-2">
           <Field label="Your name" name="name" required />
@@ -49,7 +97,9 @@ export default function EnquiryForm({
           <Field label="Phone" name="phone" type="tel" placeholder="Include country code" />
         </div>
       </Fieldset>
+      </div>
 
+      <div ref={(el) => { stepRefs.current[1] = el; }} hidden={step !== 1}>
       <Fieldset title="Your squad">
         <div className="grid gap-5 sm:grid-cols-2">
           <Field label="School or club name" name="team" required />
@@ -82,7 +132,9 @@ export default function EnquiryForm({
           <Field label="Supporters" name="supporters" type="number" min={0} />
         </div>
       </Fieldset>
+      </div>
 
+      <div ref={(el) => { stepRefs.current[2] = el; }} hidden={step !== 2}>
       <Fieldset title="Your tour">
         <div className="grid gap-5 sm:grid-cols-2">
           <Field label="Arriving (roughly)" name="arrive" type="date" />
@@ -115,13 +167,26 @@ export default function EnquiryForm({
           <textarea id="notes" name="notes" rows={4} className={input} placeholder="Budget, where you are staying, a second team, partners travelling…" />
         </div>
       </Fieldset>
+      </div>
 
-      <button
-        type="submit"
-        className="w-full rounded-full bg-brand-accent px-8 py-4 text-sm font-bold uppercase tracking-[0.14em] text-white transition hover:bg-brand-accent-dark sm:w-auto"
-      >
-        Send enquiry
-      </button>
+      <div className="mt-8 flex items-center justify-between gap-4">
+        {step > 0 ? (
+          <button type="button" onClick={() => go(step - 1)} className="rounded-full border-2 border-brand-dark px-7 py-3.5 text-xs font-bold uppercase tracking-[0.14em] text-brand-dark transition hover:bg-brand-dark hover:text-white">
+            Back
+          </button>
+        ) : (
+          <span />
+        )}
+        {step < STEPS.length - 1 ? (
+          <button type="button" onClick={() => go(step + 1)} className="rounded-full bg-brand-accent px-8 py-4 text-sm font-bold uppercase tracking-[0.14em] text-white transition hover:bg-brand-accent-dark">
+            Next: {STEPS[step + 1]}
+          </button>
+        ) : (
+          <button type="submit" className="rounded-full bg-brand-accent px-8 py-4 text-sm font-bold uppercase tracking-[0.14em] text-white transition hover:bg-brand-accent-dark">
+            Send enquiry
+          </button>
+        )}
+      </div>
     </form>
   );
 }

@@ -9,7 +9,10 @@ export interface Country {
   timeDifference: string;
   currencyNote: string;
   whenTheyTour: string;
+  image?: string; // banner photo for this country's page; falls back to the shared one until set
 }
+
+export const flagFor = (slug: string) => `/images/flags/${slug}.svg`;
 
 // One page per country we expect squads from. Facts here are general guidance; flight
 // routes change, so pages say "usually" and point people to the enquiry form for specifics.

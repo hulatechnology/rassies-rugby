@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { CtaBand, PageHero } from "@/components/ui";
-import { itineraries } from "@/data/itineraries";
+import { dayCounts, itineraries } from "@/data/itineraries";
 
 export const metadata: Metadata = {
   title: "Rugby Tour Itineraries for South Africa",
@@ -36,6 +36,44 @@ export default function ItinerariesPage() {
             </Link>
           ))}
         </div>
+
+        <h2 className="mt-16 text-3xl font-bold text-brand-dark">Compare the tour lengths</h2>
+        <div className="mt-6 overflow-x-auto rounded-lg ring-1 ring-black/10">
+          <table className="w-full min-w-[640px] text-left text-sm">
+            <thead className="bg-brand-dark text-xs uppercase tracking-wide text-white">
+              <tr>
+                <th className="px-5 py-3 font-semibold">Tour</th>
+                <th className="px-5 py-3 font-semibold">Days</th>
+                <th className="px-5 py-3 font-semibold">Matches</th>
+                <th className="px-5 py-3 font-semibold">Training days</th>
+                <th className="px-5 py-3 font-semibold">Sightseeing days</th>
+                <th className="px-5 py-3 font-semibold">Rest days</th>
+                <th className="px-5 py-3" />
+              </tr>
+            </thead>
+            <tbody>
+              {itineraries.map((it) => {
+                const c = dayCounts(it);
+                return (
+                  <tr key={it.slug} className="border-t border-black/5 odd:bg-brand-ivory/50">
+                    <td className="px-5 py-4 font-display text-lg font-bold uppercase text-brand-dark">{it.name}</td>
+                    <td className="px-5 py-4">{it.weeks * 7}</td>
+                    <td className="px-5 py-4 font-semibold text-brand-accent">{it.matches}</td>
+                    <td className="px-5 py-4">{c.training}</td>
+                    <td className="px-5 py-4">{c.tour}</td>
+                    <td className="px-5 py-4">{c.rest}</td>
+                    <td className="px-5 py-4 text-right">
+                      <Link href={`/itineraries/${it.slug}`} className="text-xs font-bold uppercase tracking-[0.14em] text-brand-accent hover:underline">
+                        Day by day →
+                      </Link>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-3 text-sm text-neutral-500">Counted from the sample plans. Your tour is built around your own dates and fixtures.</p>
       </section>
       <CtaBand />
     </div>

@@ -36,6 +36,15 @@ export default async function TourPage({ params }: { params: Promise<{ slug: str
             <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg bg-neutral-200">
               <Image src={tour.image} alt={tour.name} fill priority sizes="(max-width: 1024px) 100vw, 700px" className="object-cover" />
             </div>
+            {tour.gallery && tour.gallery.length > 0 && (
+              <div className="mt-3 grid grid-cols-3 gap-3">
+                {tour.gallery.slice(0, 3).map((src) => (
+                  <div key={src} className="relative aspect-[4/3] overflow-hidden rounded-lg bg-neutral-200">
+                    <Image src={src} alt={tour.name} fill sizes="(max-width: 1024px) 33vw, 230px" className="object-cover" />
+                  </div>
+                ))}
+              </div>
+            )}
             <p className="mt-5 text-xs font-bold uppercase tracking-[0.16em] text-brand-accent">{tour.category}</p>
             <h1 className="mt-1 text-4xl font-bold text-brand-dark sm:text-5xl">{tour.name}</h1>
             <p className="mt-4 text-lg leading-relaxed text-neutral-700">{tour.intro}</p>
