@@ -27,7 +27,6 @@ export const audiences: Audience[] = [
       "Fixtures against local schools, matched by age grade and playing level",
       "Airport pickup and drop-off for the whole group, players and staff together",
       "Our own transport to every training session, match and day out. No public transport, no taxis",
-      "Hotels suited to school groups, in safe, central areas",
       "A local contact on call for your tour leader around the clock",
       "Sightseeing chosen for school groups: Robben Island, Table Mountain, the penguins and a safari",
       "Paperwork your school needs, such as a full itinerary and risk notes, in good time before you travel",
@@ -42,7 +41,7 @@ export const audiences: Audience[] = [
     name: "Club teams",
     seoTitle: "Club Rugby Tours to South Africa",
     description:
-      "Club rugby tours to Cape Town, South Africa. Fixtures against Western Cape clubs, team transport, accommodation and sightseeing for 2 to 4 week tours.",
+      "Club rugby tours to Cape Town, South Africa. Fixtures against Western Cape clubs, team transport and sightseeing for 2 to 4 week tours.",
     image: "/images/rugby/club-match-2.jpg",
     short: "Matches against Western Cape clubs, the after-match function, and time to see the Cape.",
     intro:
@@ -51,7 +50,6 @@ export const audiences: Audience[] = [
       "Fixtures against local clubs, matched to your level",
       "Airport pickup and drop-off for players, staff and supporters",
       "Transport to every training session, match and after-match function",
-      "Hotels close to the city and the grounds",
       "Training fields and gym sessions between matches",
       "Sightseeing, wine tours and a sunset cruise for the end-of-tour night",
       "One local contact for your tour manager from start to finish",
@@ -66,7 +64,7 @@ export const audiences: Audience[] = [
     name: "Veterans & golden oldies",
     seoTitle: "Veterans & Golden Oldies Rugby Tours to South Africa",
     description:
-      "Veterans and golden oldies rugby tours to Cape Town. Friendly fixtures against local vets sides, transport, hotels, wine tours and sightseeing.",
+      "Veterans and golden oldies rugby tours to Cape Town. Friendly fixtures against local vets sides, transport, wine tours and sightseeing.",
     image: "/images/rugby/sunset-kick.jpg",
     short: "Friendly fixtures against local vets sides, plus the Winelands and plenty of downtime.",
     intro:
@@ -75,7 +73,6 @@ export const audiences: Audience[] = [
       "Friendly fixtures against local vets and golden oldies sides",
       "Airport pickup and drop-off, for partners and supporters too",
       "Transport to every match, function and day out",
-      "Hotels in the city, on the Atlantic seaboard or in the Winelands",
       "Winelands days, a safari and a sunset cruise",
       "Partner programmes on match days",
     ],
@@ -89,7 +86,7 @@ export const audiences: Audience[] = [
     name: "Women's teams",
     seoTitle: "Women's Rugby Tours to South Africa",
     description:
-      "Women's rugby tours to Cape Town, South Africa. Fixtures against local women's clubs and universities, transport, accommodation and sightseeing.",
+      "Women's rugby tours to Cape Town, South Africa. Fixtures against local women's clubs and universities, transport and sightseeing.",
     image: "/images/rugby/club-match.jpg",
     short: "Fixtures against Western Cape women's clubs and university sides.",
     intro:
@@ -98,7 +95,6 @@ export const audiences: Audience[] = [
       "Fixtures against women's club and university sides, matched to your level",
       "Airport pickup and drop-off for the whole group",
       "Our own transport to every session, match and day out",
-      "Hotels in safe, central areas",
       "Training fields and gym sessions between matches",
       "Sightseeing, a safari and an end-of-tour team night",
     ],
@@ -112,16 +108,15 @@ export const audiences: Audience[] = [
     name: "University teams",
     seoTitle: "University Rugby Tours to South Africa",
     description:
-      "University and college rugby tours to Cape Town, South Africa. Fixtures against local university and club sides, transport, hotels and sightseeing.",
+      "University and college rugby tours to Cape Town, South Africa. Fixtures against local university and club sides, transport and sightseeing.",
     image: "/images/rugby/stadium-mountains.jpg",
     short: "Fixtures against university and club sides, organised around your term dates.",
     intro:
-      "University tours want good rugby, a good time and a sensible budget. We arrange matches against university and club sides around Cape Town, and put together accommodation, transport and days out that fit your term dates and your budget.",
+      "University tours want good rugby, a good time and a sensible budget. We arrange matches against university and club sides around Cape Town, and put together transport and days out that fit your term dates and your budget.",
     whatWeSort: [
       "Fixtures against university and club sides, matched to your level",
       "Airport pickup and drop-off",
       "Transport to every training session, match and day out",
-      "Accommodation to suit the budget",
       "Sightseeing and an end-of-tour team night",
     ],
     fixtures:

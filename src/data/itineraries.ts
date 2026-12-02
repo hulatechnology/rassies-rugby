@@ -60,7 +60,7 @@ export const itineraries: Itinerary[] = [
     matches: 4,
     summary: "Four matches, one a week plus a midweek game, and time to see the Cape properly.",
     days: [
-      { day: "1", kind: "travel", title: "Arrive in Cape Town", detail: "Airport pickup, hotel check-in, light walk and team dinner." },
+      { day: "1", kind: "travel", title: "Arrive in Cape Town", detail: "Airport pickup and drop-off at your hotel, light walk and team dinner." },
       { day: "2", kind: "tour", title: "City tour", detail: "Half-day city tour to shake off the flight.", tourSlug: "cape-town-city-tour" },
       { day: "3 to 4", kind: "training", title: "Training block", detail: "Two days of sessions, with Table Mountain on the clearer afternoon.", tourSlug: "table-mountain" },
       { day: "5", kind: "match", title: "Match 1", detail: "Transport to the ground and back, with the after-match function." },
@@ -91,7 +91,7 @@ export const itineraries: Itinerary[] = [
     matches: 5,
     summary: "Five matches and a proper training block. Ideal for club pre-season and university tours.",
     days: [
-      { day: "1", kind: "travel", title: "Arrive in Cape Town", detail: "Airport pickup, hotel check-in, team dinner." },
+      { day: "1", kind: "travel", title: "Arrive in Cape Town", detail: "Airport pickup and drop-off at your hotel, team dinner." },
       { day: "2", kind: "tour", title: "City tour", detail: "Half-day city tour.", tourSlug: "cape-town-city-tour" },
       { day: "3 to 5", kind: "training", title: "Training block", detail: "Three days of field and gym sessions, with Table Mountain on a clear afternoon.", tourSlug: "table-mountain" },
       { day: "6", kind: "match", title: "Match 1", detail: "Transport to the ground and back, with the after-match function." },

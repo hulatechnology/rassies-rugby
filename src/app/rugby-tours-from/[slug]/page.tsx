@@ -72,7 +72,6 @@ export default async function CountryPage({ params }: { params: Promise<{ slug: 
                 "Fixtures against Western Cape schools and clubs, matched to your level",
                 "Airport pickup when you land and drop-off when you leave",
                 "Transport to every training session, match and day out",
-                "Hotels for players, staff and supporters",
                 "Sightseeing on rest days: Table Mountain, Robben Island, Cape Point, a safari",
                 "A local contact for your tour manager, around the clock",
               ].map((item) => (

@@ -1,7 +1,7 @@
 export const faqs: { q: string; a: string }[] = [
   {
     q: "What do you arrange for a rugby tour?",
-    a: "Fixtures against local schools or clubs, airport pickup and drop-off, transport to every training session, match and day out, accommodation, and sightseeing. You book your own flights, and we take over from the moment you land.",
+    a: "Fixtures against local schools or clubs, airport pickup and drop-off, transport to every training session, match and day out, and sightseeing. You book your own flights, and we take over from the moment you land.",
   },
   {
     q: "How long are your rugby tours?",
@@ -29,11 +29,11 @@ export const faqs: { q: string; a: string }[] = [
   },
   {
     q: "Can supporters and parents come too?",
-    a: "Yes. We arrange their transfers, accommodation and a separate programme on training days if they want one. Larger groups also bring the price per person down.",
+    a: "Yes. We arrange their transfers and a separate programme on training days if they want one. Larger groups also bring the price per person down.",
   },
   {
     q: "Is Cape Town safe for a school group?",
-    a: "Yes, with the right planning. The squad travels in our transport door to door, stays in safe central areas, and your tour leader has a local contact on call around the clock. See our safety guide for more.",
+    a: "Yes, with the right planning. The squad travels in our transport door to door, and your tour leader has a local contact on call around the clock. See our safety guide for more.",
   },
   {
     q: "Do players need visas?",

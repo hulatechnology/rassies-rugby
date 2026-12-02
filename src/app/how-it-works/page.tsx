@@ -15,15 +15,15 @@ const STEPS = [
   },
   {
     title: "We plan your tour",
-    body: "We find opposition at your level, suggest hotels, and put together a day-by-day plan with matches, training, recovery and sightseeing. You get a price per person in pounds, euro or dollars.",
+    body: "We find opposition at your level and put together a day-by-day plan with matches, training, recovery and sightseeing. You get a price per person in pounds, euro or dollars.",
   },
   {
     title: "You confirm",
-    body: "Once you are happy with the plan, we confirm fixtures and book hotels, transport and tours. You book flights through your travel agent or the airline's group desk, and send us the times.",
+    body: "Once you are happy with the plan, we confirm fixtures and book transport and tours. You book flights through your travel agent or the airline's group desk, and send us the times.",
   },
   {
     title: "We send the paperwork",
-    body: "Before you travel you get a full itinerary, fixture list, hotel details and a contact list, ready to share with players, parents or your committee.",
+    body: "Before you travel you get a full itinerary, fixture list and a contact list, ready to share with players, parents or your committee.",
   },
   {
     title: "We meet you at arrivals",
@@ -47,7 +47,6 @@ const SPLIT = [
       "Grounds, referees and the after-match function",
       "Airport pickup and drop-off",
       "Transport to every training session, match and day out",
-      "Hotels for the squad",
       "Training fields and gym sessions",
       "Sightseeing and team nights",
       "A local contact around the clock",

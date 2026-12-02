@@ -112,7 +112,7 @@ export default function EnquiryForm({
 
         <div className="mt-6">
           <label className={label} htmlFor="notes">Anything else we should know?</label>
-          <textarea id="notes" name="notes" rows={4} className={input} placeholder="Budget, hotel preferences, a second team, partners travelling…" />
+          <textarea id="notes" name="notes" rows={4} className={input} placeholder="Budget, where you are staying, a second team, partners travelling…" />
         </div>
       </Fieldset>
 

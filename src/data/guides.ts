@@ -19,20 +19,18 @@ export const guides: Guide[] = [
     slug: "rugby-tour-south-africa-cost",
     title: "How Much Does a Rugby Tour to South Africa Cost?",
     description:
-      "What goes into the cost of a rugby tour to South Africa: flights, accommodation, transport, fixtures and sightseeing, and how to keep the price per player down.",
+      "What goes into the cost of a rugby tour to South Africa: flights, transport, fixtures and sightseeing, and how to keep the price per player down.",
     image: "/images/rugby/ball-on-grass.jpg",
     intro:
-      "The cost of a rugby tour to South Africa depends on four things: how many people travel, how long you stay, the standard of accommodation, and how much sightseeing you add. Here is what goes into the price, so you can plan a budget before you ask for a quote.",
+      "The cost of a rugby tour to South Africa depends on three things: how many people travel, how long you stay, and how much sightseeing you add. Here is what goes into the price, so you can plan a budget before you ask for a quote.",
     sections: [
       {
         heading: "What makes up the cost",
         items: [
           "Flights. Usually the biggest single cost, and booked by most squads through their own travel agent or airline group desk.",
-          "Accommodation. Hotels or guesthouses for the whole squad, usually two to four people per room for school and club groups.",
           "Transport. Airport pickup and drop-off, and transport to every training session, match and day out.",
           "Fixtures. Arranging opposition, grounds and referees, and the after-match function.",
           "Sightseeing. Day tours like Table Mountain, Cape Point and a safari. These are priced per person and shown on our sightseeing pages.",
-          "Meals. Breakfast is often included at the hotel. Lunches and dinners vary by group.",
         ],
       },
       {
@@ -45,10 +43,9 @@ export const guides: Guide[] = [
       {
         heading: "Ways to keep the cost down",
         items: [
-          "Book early. Hotels and flights get more expensive closer to the date, especially at Easter and in July.",
+          "Book early. Flights get more expensive closer to the date, especially at Easter and in July.",
           "Travel outside the busiest weeks if your calendar allows it.",
           "Mix full-day tours with free days and half days.",
-          "Share rooms. Most school and club squads room in threes or fours.",
           "Fundraise as a squad. Many clubs start a year or more ahead.",
         ],
       },
@@ -113,7 +110,7 @@ export const guides: Guide[] = [
     slug: "is-cape-town-safe-for-rugby-tours",
     title: "Is Cape Town Safe for a Touring Rugby Team?",
     description:
-      "Practical safety advice for school and club rugby tours to Cape Town: transport, accommodation, supervision, health and money.",
+      "Practical safety advice for school and club rugby tours to Cape Town: transport, supervision, health and money.",
     image: "/images/rugby/team-coach.jpg",
     intro:
       "Cape Town welcomes thousands of touring teams and millions of visitors every year. Like any big city, it is safest when you know where to go and how to get around. Here is how we keep touring squads safe, and what we ask of tour leaders.",
@@ -122,7 +119,6 @@ export const guides: Guide[] = [
         heading: "How we keep squads safe",
         items: [
           "Door-to-door transport. The squad moves in our vehicles for every match, training session and day out. No public transport, no taxis.",
-          "Hotels in safe, central areas, chosen for groups.",
           "A local contact on call around the clock for your tour leader.",
           "Grounds and venues we know, with the route planned before the day.",
           "A full itinerary and contact list for your school or club before you travel.",
@@ -291,7 +287,6 @@ export const guides: Guide[] = [
         heading: "The last month",
         items: [
           "Final itinerary and contact list from us",
-          "Rooming list to us",
           "Kit check and packing list to players",
           "Parents' or players' briefing",
         ],

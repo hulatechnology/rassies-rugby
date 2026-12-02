@@ -39,7 +39,7 @@ const PILLARS = [
 
 const STEPS = [
   { title: "Tell us about your squad", body: "Dates, numbers, age grades and level." },
-  { title: "We plan the tour", body: "Fixtures, hotels, transport and a day-by-day plan, priced per person." },
+  { title: "We plan the tour", body: "Fixtures, transport, sightseeing and a day-by-day plan, priced per person." },
   { title: "You confirm", body: "We lock in fixtures and bookings, and send your final itinerary." },
   { title: "We meet you at arrivals", body: "From then on we take care of every move until you fly home." },
 ];
