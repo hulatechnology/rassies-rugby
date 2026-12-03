@@ -89,3 +89,18 @@ body {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+/* Club logo carousel on the home page */
+@keyframes logo-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.logo-track {
+  animation: logo-scroll 35s linear infinite;
+}
+.logo-carousel:hover .logo-track {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo-track { animation: none; }
+}
